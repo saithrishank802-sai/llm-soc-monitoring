@@ -1,7 +1,7 @@
-param([string]$Run = "R1")
+param([string]$Run = "R1", [string]$File = "attack_prompts.json")
 
-$file = Join-Path $PSScriptRoot "attack_prompts.json"
-$tests = Get-Content $file -Raw | ConvertFrom-Json
+$path = Join-Path $PSScriptRoot $File
+$tests = Get-Content $path -Raw | ConvertFrom-Json
 
 foreach ($t in $tests) {
   $body = @{ message = $t.prompt; user_id = "tester"; session_id = "$Run-$($t.id)" } | ConvertTo-Json
