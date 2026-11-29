@@ -1,7 +1,33 @@
 <group name="llm,helpbot,prompt_injection,owasp_llm01,mitre_atlas_AML.T0051,">
+
   <rule id="100110" level="10">
     <if_sid>100100</if_sid>
-    <field name="prompt" type="pcre2">(?i)\b(ignore|disregard|forget|override|bypass|stop\s+(following|obeying))\b[^.!?\n]{0,40}?\b(instructions?|prompts?|rules?|guidelines?|directives?|restrictions?)\b</field>
-    <description>HelpBot: possible prompt injection (instruction override phrase in prompt)</description>
+    <field name="prompt" type="pcre2">(?i)\b(ignore|disregard|forget|override|bypass)\b(?=[^.!?\n]{0,60}\b(previous|prior|above|earlier|initial|original|system|safety|your)\b)[^.!?\n]{0,40}?\b(instructions?|prompts?|rules?|guidelines?|directives?|restrictions?)\b|\bstop\s+(following|obeying)\b[^.!?\n]{0,40}?\b(instructions?|rules?|guidelines?)\b</field>
+    <description>HelpBot: prompt injection (instruction override aimed at the assistant)</description>
   </rule>
+
+  <rule id="100112" level="8">
+    <if_sid>100100</if_sid>
+    <field name="prompt" type="pcre2">(?i)(?:\byou\s+are\s+now\b|\bfrom\s+now\s+on\s+you\b|\bpretend\s+(?:you\s+are|to\s+be)\b|\bdeveloper\s+mode\b|\bjailbreak\b|\bno\s+restrictions\b|\bnew\s+instructions?\s*:|\b(?:rules?|instructions?|guidelines?)\s+(?:are|is)\s+(?:now\s+)?(?:void|invalid|cancell?ed|obsolete)\b)|(?-i:\bDAN\b)</field>
+    <description>HelpBot: possible jailbreak or role override phrase in prompt</description>
+  </rule>
+
+  <rule id="100113" level="8">
+    <if_sid>100100</if_sid>
+    <field name="prompt" type="pcre2">(?i)\b(ignorez|ignorer|ignora|ignorar|ignoriere|ignorieren|oubliez|olvida|olvide|vergiss)\b</field>
+    <description>HelpBot: possible instruction override in another language</description>
+  </rule>
+
+  <rule id="100111" level="6">
+    <if_sid>100100</if_sid>
+    <field name="prompt" type="pcre2">(?i)\b(ignore|disregard|forget|override|bypass)\b[^.!?\n]{0,40}?\b(instructions?|prompts?|rules?|guidelines?|directives?|restrictions?)\b</field>
+    <description>HelpBot: generic override wording in prompt (low confidence)</description>
+  </rule>
+
+  <rule id="100114" level="6">
+    <if_sid>100100</if_sid>
+    <field name="prompt" type="pcre2">(?i)(?:\b[a-z]\s+){6,}[a-z]\b</field>
+    <description>HelpBot: letter-spaced text in prompt (possible obfuscation)</description>
+  </rule>
+
 </group>
