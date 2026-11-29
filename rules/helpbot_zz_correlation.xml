@@ -1,0 +1,9 @@
+<group name="llm,helpbot,correlation,owasp_llm01,mitre_atlas_AML.T0051,">
+
+  <rule id="100140" level="12" frequency="3" timeframe="300">
+    <if_matched_group>prompt_injection</if_matched_group>
+    <same_field>user_id</same_field>
+    <description>HelpBot: repeated prompt injection indicators from the same user within 5 minutes (possible active attack)</description>
+  </rule>
+
+</group>
