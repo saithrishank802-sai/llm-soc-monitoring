@@ -1,0 +1,8 @@
+<group name="llm,helpbot,">
+  <rule id="100100" level="3">
+    <if_sid>86600</if_sid>
+    <decoded_as>json</decoded_as>
+    <field name="event_type">llm_interaction</field>
+    <description>HelpBot: LLM interaction logged</description>
+  </rule>
+</group>

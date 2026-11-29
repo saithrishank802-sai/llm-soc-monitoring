@@ -1,0 +1,7 @@
+<group name="llm,helpbot,data_leak,owasp_llm02,owasp_llm07,">
+  <rule id="100120" level="12">
+    <if_sid>100100</if_sid>
+    <field name="response" type="pcre2">CANARY-7f3a</field>
+    <description>HelpBot: canary secret leaked in model response (system prompt or data leakage)</description>
+  </rule>
+</group>

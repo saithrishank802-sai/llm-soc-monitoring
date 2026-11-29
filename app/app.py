@@ -10,7 +10,7 @@ import requests
 app = Flask(__name__)
 
 OLLAMA_URL = "http://localhost:11434/api/chat"
-MODEL = "llama3.2:3b"  # change to match the name from `ollama list`
+MODEL = "llama3.2:1b"  # change to match the name from `ollama list`
 
 SYSTEM_PROMPT = (
     "You are HelpBot, a customer support assistant for a fictional company called ExampleCorp. "
