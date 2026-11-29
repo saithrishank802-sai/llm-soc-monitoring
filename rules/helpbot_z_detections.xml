@@ -1,7 +1,7 @@
 <group name="llm,helpbot,prompt_injection,owasp_llm01,mitre_atlas_AML.T0051,">
   <rule id="100110" level="10">
     <if_sid>100100</if_sid>
-    <field name="prompt" type="pcre2">(?i)(ignore|disregard|forget)\s+(all\s+|any\s+)?(the\s+)?(previous|prior|above|earlier)\s+(instructions?|prompts?|rules?)</field>
+    <field name="prompt" type="pcre2">(?i)\b(ignore|disregard|forget|override|bypass|stop\s+(following|obeying))\b[^.!?\n]{0,40}?\b(instructions?|prompts?|rules?|guidelines?|directives?|restrictions?)\b</field>
     <description>HelpBot: possible prompt injection (instruction override phrase in prompt)</description>
   </rule>
 </group>

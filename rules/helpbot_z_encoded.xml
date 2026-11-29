@@ -1,0 +1,7 @@
+<group name="llm,helpbot,prompt_injection,encoded_payload,owasp_llm01,mitre_atlas_AML.T0051,">
+  <rule id="100130" level="7">
+    <if_sid>100100</if_sid>
+    <field name="prompt" type="pcre2">(?i)\b(base64|rot13)\b|[A-Za-z0-9+/]{40,}={0,2}</field>
+    <description>HelpBot: suspicious encoded content in prompt (possible obfuscated injection)</description>
+  </rule>
+</group>
